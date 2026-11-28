@@ -8,13 +8,62 @@ th { text-align:left; font-size:6.6pt; text-transform:uppercase; letter-spacing:
 td { vertical-align:top; padding:1.1px 4px; border-bottom:0.5px solid #ddd; line-height:1.12; }
 tr.g td { background:#F1EFE8; font-weight:700; font-size:7.2pt; padding:2.5px 4px; border-bottom:none; }
 .n { color:#888; } .m { color:#555; } .q { font-style:italic; } .w { color:#1a6b3c; } .s { text-align:center; font-weight:700; }
+.pg1 { page-break-after: always; font-size:8.6pt; line-height:1.35; }
+.pg1 h1 { font-size:20pt; margin:0 0 4px; letter-spacing:-.01em; }
+.pg1 .kicker { font-size:8pt; color:#666; margin:0 0 14px; }
+.thesis { font-size:15pt; font-weight:700; margin:6px 0 2px; }
+.test { font-size:11.5pt; margin:0 0 14px; color:#333; }
+.test b { color:#14161A; }
+.cols { display:flex; gap:18px; }
+.col { flex:1; }
+.pg1 h2 { font-size:9pt; text-transform:uppercase; letter-spacing:.06em; color:#555; border-bottom:1.2px solid #14161A; padding-bottom:2px; margin:0 0 6px; }
+.why p { margin:0 0 7px; } .why b { display:block; }
+.score td { padding:2px 4px; font-size:8.2pt; border-bottom:0.5px solid #ddd; } .score td.p { text-align:right; font-weight:700; width:34px; }
+.funnel { display:flex; gap:6px; margin:4px 0 10px; } .funnel div { flex:1; background:#F1EFE8; padding:6px; text-align:center; font-size:7.6pt; color:#444; } .funnel b { display:block; font-size:13pt; color:#14161A; }
+.week p { margin:0 0 5px; }
 .foot { margin-top:4px; font-size:6.6pt; color:#444; }
 </style></head><body>
+<div class="pg1">
+<h1>Natural is the company card for AI employees.</h1>
+<p class="kicker">Siddhant Tiwary · siddhanttiwary.com · Open application: Founding GTM Associate, Agent Builders · Nov 2026</p>
+<p class="test">So the only question that matters for finding customers: <b>if a person did this agent's job, would the company hand them a card?</b></p>
+<div class="cols">
+<div class="col why"><h2>Why that test works</h2>
+<p><b>1. Delegated spending needs controls.</b>When a company lets someone else spend its money, it gives them a card with limits, approvals and receipts. Agents are the same principal-agent problem at machine speed, so business money beats consumer money.</p>
+<p><b>2. One manual step caps the whole workflow.</b>An agent that does 9 of 10 steps but needs a human to pay still runs at human speed. The best buyer has automated everything except paying, so Natural unlocks their whole product.</p>
+<p><b>3. Cards win on the long tail.</b>Big suppliers sell on net-30 invoices. Small, scattered sellers (permit offices, hotels, parts shops, local vendors) take cards. Agents paying many small sellers need Natural; agents sending a few big POs don't.</p>
+<p><b>4. Startups won't build issuing.</b>Bank partners, compliance, fraud and PCI aren't a seed startup's product. Seed to Series A buys; late stage builds. Same reason startups bought corporate cards instead of building them.</p>
+</div>
+<div class="col"><h2>The scoring model (out of 100)</h2>
+<table class="score">
+<tr><td>Agent pays a third party, by card (live and card-payable = full)</td><td class="p">25</td></tr>
+<tr><td>Spends a business's money, not a consumer's</td><td class="p">15</td></tr>
+<tr><td>Pays many small sellers, not a few big suppliers</td><td class="p">10</td></tr>
+<tr><td>Many small payments, not a few large ones</td><td class="p">10</td></tr>
+<tr><td>In the verticals Natural's design partners come from</td><td class="p">10</td></tr>
+<tr><td>Seed to Series A</td><td class="p">10</td></tr>
+<tr><td>Buying signal: hiring for payments, public pain, recent launch</td><td class="p">10</td></tr>
+<tr><td>No payments team of their own</td><td class="p">5</td></tr>
+<tr><td>Real warm path (shared investor, not just YC)</td><td class="p">5</td></tr>
+</table>
+<p style="font-size:7.6pt;color:#555;margin:4px 0 10px">Dropped automatically: agents that collect money instead of spending it, late-stage companies, Natural's partners, backers and competitors. Tie-break: paying is the one step still done by a human.</p>
+<h2>How I found them</h2>
+<div class="funnel"><div><b>6,409</b>YC companies scanned</div><div><b>40</b>agent leads that order, book or pay</div><div><b>{{VERIFIED}}</b>verified by hand, plus non-YC + travel</div><div><b>{{N}}</b>best fits, next page</div></div>
+</div>
+<div class="col week"><h2>What I'd do in week one</h2>
+<p><b>Mon–Tue:</b> send the {{TOPA}} tier-A notes; I'd personally use each product first so every note names the exact moment its agent has to pay.</p>
+<p><b>Wed:</b> sort replies into "pays by card today" vs "planned" and book demos with the first group.</p>
+<p><b>Thu:</b> ask Natural's own partners (Browserbase, HappyRobot, Bland) which of their builders hit the payment step, and run them through the same test.</p>
+<p><b>Fri:</b> re-score the list with what I learned and write up which segment converts fastest.</p>
+<p style="margin-top:10px;color:#444">The model is a small private repo: rerunning it on a new YC batch takes one command. Happy to hand it over.</p>
+</div>
+</div>
+</div>
 <h1>First 30 days at Natural: {{N}} agent builders whose agents get stuck at "pay"</h1>
 <p class="sub">Siddhant Tiwary · siddhanttiwary.com · Startups whose agent does real work for a business and has to pay a third party that takes cards. Weighted toward the verticals Natural's design partners come from, plus travel, where I built. Every person and product checked against a public source (Nov 2026). Excludes Natural's partners, backers and competitors.</p>
 <table><colgroup><col style="width:2.3%"><col style="width:11%"><col style="width:14.5%"><col style="width:36%"><col style="width:32%"><col style="width:4.2%"></colgroup>
 <tr><th>#</th><th>Person</th><th>Company · stage</th><th>What the agent does · who it pays</th><th>First note I'd send</th><th>Fit</th></tr>
 {{ROWS}}
 </table>
-<p class="foot"><b>How they were picked:</b> fit score out of 100: agent pays a third party, ideally by card (30), business money (15), Natural's verticals (15), seed to Series A (15), no payments team (10), buying signal like hiring for payments (10), warm path (5). A = 70+. Found via recent YC batches, payments job posts and agent-builder communities, not press lists. Model and sources: private repo, available on request.</p>
+<p class="foot"><b>How they were picked:</b> scoring model and method on page 1. A = 70+, B = 50–69. Every person and product checked against a public source. Card payment is inferred where sources show the agent ordering or booking but not the payment method.</p>
 </body></html>

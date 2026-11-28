@@ -1,43 +1,169 @@
 {
-  "_note": "Hand-set facts from verification, applied over candidate rows. pays_by_card per agent reports 2026-11-27.",
+  "_note": "Hand-set from verification + judgment on agent_does/pays_whom (2026-11-27). counterparties/ticket/pay_is_last_step are judgment calls; change them here.",
   "Lanesurf": {
-    "pays_by_card": "no"
+    "pays_by_card": "no",
+    "counterparties": "long_tail",
+    "ticket": "mixed",
+    "pay_is_last_step": true
   },
   "Sidekick": {
-    "pays_by_card": "no"
+    "pays_by_card": "no",
+    "counterparties": "concentrated",
+    "ticket": "mixed",
+    "pay_is_last_step": false
   },
   "Freehand": {
-    "pays_by_card": "no"
+    "pays_by_card": "no",
+    "counterparties": "long_tail",
+    "ticket": "mixed",
+    "pay_is_last_step": false
   },
   "LinkLane": {
-    "pays_by_card": "no"
+    "pays_by_card": "no",
+    "counterparties": "long_tail",
+    "ticket": "mixed",
+    "pay_is_last_step": false
   },
   "Otto": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": false
   },
   "BizTrip AI": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": false
   },
   "Voyage Labs": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": false
   },
   "Vayo": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": true
   },
   "Stardrift": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": true
   },
   "Lio": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "mixed",
+    "pay_is_last_step": false
   },
   "WorkHero": {
-    "pays_by_card": "yes"
+    "pays_by_card": "yes",
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": true
   },
   "Pickle": {
     "pays_by_card": "yes",
     "money_owner": "consumer"
   },
   "Lumari": {
-    "title": "Founder"
+    "title": "Founder",
+    "counterparties": "concentrated",
+    "ticket": "few_large",
+    "pay_is_last_step": false
+  },
+  "Causa Prima": {
+    "counterparties": "concentrated",
+    "ticket": "few_large",
+    "pay_is_last_step": false
+  },
+  "Field Materials": {
+    "counterparties": "mixed",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Waybill": {
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": true
+  },
+  "Marble": {
+    "counterparties": "concentrated",
+    "ticket": "mixed",
+    "pay_is_last_step": true
+  },
+  "Whitespace": {
+    "counterparties": "concentrated",
+    "ticket": "few_large",
+    "pay_is_last_step": false
+  },
+  "Trellis": {
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": false
+  },
+  "burnt": {
+    "counterparties": "concentrated",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Hexa": {
+    "counterparties": "mixed",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Trelium": {
+    "counterparties": "mixed",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Anchr": {
+    "counterparties": "concentrated",
+    "ticket": "few_large",
+    "pay_is_last_step": false
+  },
+  "Cavela": {
+    "counterparties": "mixed",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Procure Ai": {
+    "counterparties": "long_tail",
+    "ticket": "many_small",
+    "pay_is_last_step": false
+  },
+  "Shire Intelligence": {
+    "counterparties": "mixed",
+    "ticket": "many_small",
+    "pay_is_last_step": false
+  },
+  "Zaplar": {
+    "counterparties": "long_tail",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Didero": {
+    "counterparties": "concentrated",
+    "ticket": "few_large",
+    "pay_is_last_step": false
+  },
+  "Traza": {
+    "counterparties": "mixed",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Krane": {
+    "counterparties": "mixed",
+    "ticket": "mixed",
+    "pay_is_last_step": false
+  },
+  "Settle": {
+    "counterparties": "concentrated",
+    "ticket": "few_large",
+    "pay_is_last_step": false
   }
 }

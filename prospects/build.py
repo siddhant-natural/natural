@@ -16,7 +16,11 @@ SEG_LABEL = {
 }
 
 
+VERIFIED = 0
+
+
 def load():
+    global VERIFIED
     rows, seen = [], set()
     for f in sorted((ROOT / "data").glob("candidates*.jsonl")):
         for l in f.read_text().splitlines():
@@ -25,6 +29,7 @@ def load():
                 key = c["company"].lower()
                 if key not in seen:
                     seen.add(key); rows.append(c)
+    VERIFIED = len(rows)
     excl = json.loads((ROOT / "data/exclusions.json").read_text())
     over = json.loads((ROOT / "data/overrides.json").read_text())
     for c in rows:
@@ -36,7 +41,7 @@ def load():
             dropped.append((c["company"], why)); continue
         c["score"] = score(c); c["tier"] = tier(c["score"])
         keep.append(c)
-    keep.sort(key=lambda c: -c["score"])
+    keep.sort(key=lambda c: (-c["score"], not c.get("pay_is_last_step")))
     return keep, dropped
 
 
@@ -70,7 +75,7 @@ def render(keep, top=25):
             f'<td>{e(cut(c["agent_does"], 140))} <span class="m">Pays: {e(cut(c["pays_whom"], 50))}</span>{warm}</td>'
             f'<td class="q">{e(c["first_note"])}</td><td class="s">{c["tier"]}<br>{c["score"]}</td></tr>')
         n += 1
-    page = (ROOT / "prospects/template.html").read_text().replace("{{ROWS}}", "".join(rows)).replace("{{N}}", str(len(pick)))
+    page = (ROOT / "prospects/template.html").read_text().replace("{{ROWS}}", "".join(rows)).replace("{{N}}", str(len(pick))).replace("{{VERIFIED}}", str(VERIFIED)).replace("{{TOPA}}", str(sum(c["tier"] == "A" for c in pick)))
     (ROOT / "out/first30.html").write_text(page)
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={ROOT/'out/Natural_First30Days.pdf'}", str(ROOT / "out/first30.html")],
