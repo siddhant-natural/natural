@@ -1,6 +1,6 @@
 # natural-prospects
 
-A small, repeatable model for finding the agent builders Natural (natural.com) can win, built by Siddhant Tiwary as part of an open application. Private.
+A small, repeatable model for finding the agent builders Natural (natural.com) can win, built by Siddhant Tiwary as part of an open application. Open for the Natural team to read.
 
 ## The thesis
 **Natural is the company card for AI employees.** So the test for a customer is: *if a person did this agent's job, would the company hand them a card?*
