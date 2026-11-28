@@ -1,4 +1,4 @@
-# natural-prospects
+# natural
 
 A small, repeatable model for finding the agent builders Natural (natural.com) can win, built by Siddhant Tiwary as part of an open application. Open for the Natural team to read.
 
