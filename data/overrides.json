@@ -1,0 +1,43 @@
+{
+  "_note": "Hand-set facts from verification, applied over candidate rows. pays_by_card per agent reports 2026-11-27.",
+  "Lanesurf": {
+    "pays_by_card": "no"
+  },
+  "Sidekick": {
+    "pays_by_card": "no"
+  },
+  "Freehand": {
+    "pays_by_card": "no"
+  },
+  "LinkLane": {
+    "pays_by_card": "no"
+  },
+  "Otto": {
+    "pays_by_card": "yes"
+  },
+  "BizTrip AI": {
+    "pays_by_card": "yes"
+  },
+  "Voyage Labs": {
+    "pays_by_card": "yes"
+  },
+  "Vayo": {
+    "pays_by_card": "yes"
+  },
+  "Stardrift": {
+    "pays_by_card": "yes"
+  },
+  "Lio": {
+    "pays_by_card": "yes"
+  },
+  "WorkHero": {
+    "pays_by_card": "yes"
+  },
+  "Pickle": {
+    "pays_by_card": "yes",
+    "money_owner": "consumer"
+  },
+  "Lumari": {
+    "title": "Founder"
+  }
+}

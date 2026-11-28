@@ -4,7 +4,7 @@
 """
 import csv, html, json, subprocess
 from pathlib import Path
-from .model import score, tier, disqualify
+from .model import score, tier, disqualify, is_warm
 
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -26,6 +26,9 @@ def load():
                 if key not in seen:
                     seen.add(key); rows.append(c)
     excl = json.loads((ROOT / "data/exclusions.json").read_text())
+    over = json.loads((ROOT / "data/overrides.json").read_text())
+    for c in rows:
+        c.update(over.get(c["company"], {}))
     keep, dropped = [], []
     for c in rows:
         why = disqualify(c, excl)
@@ -46,6 +49,11 @@ def write_csv(keep):
             w.writerow({**c, "signals": "; ".join(c.get("signals", [])), "sources": " ".join(c.get("sources", []))})
 
 
+def cut(t, n):
+    t = (t or "").strip().rstrip(".")
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:(") + "…"
+
+
 def render(keep, top=25):
     e = html.escape
     pick = keep[:top]
@@ -55,11 +63,11 @@ def render(keep, top=25):
         if c["segment"] != last:
             rows.append(f'<tr class="g"><td colspan="6">{e(SEG_LABEL.get(c["segment"], c["segment"]))}</td></tr>')
             last = c["segment"]
-        warm = f'<br><span class="w">Warm: {e(c["warm_path"])}</span>' if c.get("warm_path") else ""
+        warm = f'<br><span class="w">Warm: {e(cut(c["warm_path"], 80))}</span>' if is_warm(c.get("warm_path", "")) else ""
         rows.append(
             f'<tr><td class="n">{n}</td><td><b>{e(c["person"])}</b><br><span class="m">{e(c["title"])}</span></td>'
-            f'<td><b>{e(c["company"])}</b><br><span class="m">{e(c.get("stage_note") or c["stage"])}</span></td>'
-            f'<td>{e(c["agent_does"])}. <span class="m">Pays: {e(c["pays_whom"])}</span>{warm}</td>'
+            f'<td><b>{e(c["company"])}</b><br><span class="m">{e(cut(c.get("stage_note") or c["stage"], 34))}</span></td>'
+            f'<td>{e(cut(c["agent_does"], 140))} <span class="m">Pays: {e(cut(c["pays_whom"], 50))}</span>{warm}</td>'
             f'<td class="q">{e(c["first_note"])}</td><td class="s">{c["tier"]}<br>{c["score"]}</td></tr>')
         n += 1
     page = (ROOT / "prospects/template.html").read_text().replace("{{ROWS}}", "".join(rows)).replace("{{N}}", str(len(pick)))

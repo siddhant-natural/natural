@@ -1,6 +1,56 @@
 {
-  "natural_partners": ["Linq", "Column N.A.", "Upper90"],
-  "natural_backers_or_endorsers": ["HappyRobot", "Browserbase", "Notion", "Profound", "Bland", "Privy", "Brex", "Mercury", "Bridge", "Increase", "Unit", "Figure", "Eight Sleep", "Vercel", "Abstract"],
-  "competitors": ["Crossmint", "Skyfire", "Payman", "Nekuda", "Catena", "Catena Labs", "Sapiom", "Lobster.cash", "Sequence", "Nevermined", "Privacy.com", "Rye", "Firmly", "Travala", "Ramp", "Stripe", "Coinbase", "Natural"],
-  "late_stage": ["Navan", "Spotnana", "Rocket Money", "Expedia", "Booking Holdings"]
+  "natural_partners": [
+    "Linq",
+    "Column N.A.",
+    "Upper90"
+  ],
+  "natural_backers_or_endorsers": [
+    "HappyRobot",
+    "Browserbase",
+    "Notion",
+    "Profound",
+    "Bland",
+    "Privy",
+    "Brex",
+    "Mercury",
+    "Bridge",
+    "Increase",
+    "Unit",
+    "Figure",
+    "Eight Sleep",
+    "Vercel",
+    "Abstract"
+  ],
+  "competitors": [
+    "Crossmint",
+    "Skyfire",
+    "Payman",
+    "Nekuda",
+    "Catena",
+    "Catena Labs",
+    "Sapiom",
+    "Lobster.cash",
+    "Sequence",
+    "Nevermined",
+    "Privacy.com",
+    "Rye",
+    "Firmly",
+    "Travala",
+    "Ramp",
+    "Stripe",
+    "Coinbase",
+    "Natural",
+    "Jinko"
+  ],
+  "late_stage": [
+    "Navan",
+    "Spotnana",
+    "Rocket Money",
+    "Expedia",
+    "Booking Holdings",
+    "Nous Research"
+  ],
+  "dropped_weak_fit": [
+    "Pickle"
+  ]
 }
